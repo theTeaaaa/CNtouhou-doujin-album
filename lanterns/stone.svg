@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="128" viewBox="0 0 48 64" shape-rendering="crispEdges">
+  <title>樱下石灯笼</title>
+  <!-- Granite base and tapered shaft -->
+  <path fill="#0a1024" d="M6 61h36v2H6zM9 58h3v-3h4v-3h3V39h-4v-3h-4v-5h26v5h-4v3h-4v13h3v3h4v3h3v4H9z"/>
+  <path fill="#38415f" d="M16 35h16v3h-4v15h3v2H17v-2h3V38h-4zM13 55h22v4H13zM10 59h28v2H10z"/>
+  <path fill="#626d8a" d="M20 39h6v13h-6zM17 53h11v2H17zM13 56h16v2H13zM10 59h21v2H10z"/>
+  <path fill="#99a0b3" d="M20 40h1v12h-1zM17 53h9v1h-9zM13 55h21v1H13zM10 59h14v1H10z"/>
+  <path fill="#232a47" d="M19 38h10v2H19zM22 46h2v1h-2zM23 45h2v1h-2zM24 44h1v1h-1zM20 50h2v1h-2zM17 57h3v1h-3zM28 59h1v2h-1z"/>
+  <path fill="#e5a267" d="M20 39h6v1h-6zM18 53h4v1h-4z"/>
+  <!-- Tied vermilion cord and folded paper -->
+  <path fill="#822136" d="M16 37h16v2H16zM17 38h2v6h-2zM29 38h2v6h-2z"/>
+  <path fill="#f35a46" d="M16 37h15v1H16zM22 38h4v2h-4zM17 41h2v3h-2zM29 41h2v3h-2z"/>
+  <path fill="#ffd38b" d="M23 38h2v1h-2zM17 39h2v1h-2zM29 39h2v1h-2z"/>
+  <path fill="#e5d3c2" d="M15 39h2v2h-1v2h-2v-2h1zM31 39h2v2h1v2h-2v-2h-1z"/>
+  <!-- Stone sill -->
+  <path fill="#343652" d="M10 31h28v4H10zM14 35h20v2H14z"/>
+  <path fill="#69728b" d="M10 32h21v2H10zM15 35h13v1H15z"/>
+  <path fill="#b5876a" d="M10 31h28v1H10zM16 34h16v1H16z"/>
+  <path fill="#f4bf72" d="M16 31h16v1H16z"/>
+  <!-- Fire chamber, wood mullions and a wide paper flame -->
+  <path fill="#242039" d="M12 18h24v13H12z"/>
+  <path fill="#69627a" d="M13 19h2v11h-2zM33 19h2v11h-2z"/>
+  <path fill="#aa5033" d="M15 19h18v12H15z"/>
+  <path fill="#ff963d" d="M16 20h16v10H16z"/>
+  <path fill="#ffd063" d="M16 22h16v6H16zM19 21h10v9H19z"/>
+  <path fill="#fff6b6" d="M21 22h6v7h-6zM23 21h2v1h-2z"/>
+  <path fill="#693327" d="M19 19h1v12h-1zM28 19h1v12h-1zM15 21h18v1H15zM15 28h18v1H15z"/>
+  <path fill="#e47d38" d="M14 22h1v6h-1zM33 22h1v6h-1z"/>
+  <!-- Upturned roof and jewel finial -->
+  <path fill="#0d122a" d="M5 15h5v-2h4v-2h4V9h3V7h-1V4h2V2h1V1h2v1h1v2h2v3h-1v2h3v2h4v2h4v2h5v4h-4v1H9v-1H5z"/>
+  <path fill="#414b6c" d="M21 5h2V3h2v2h2v2h-2v2h-2V7h-2zM19 10h10v2h4v2h4v2h5v2H6v-2h5v-2h4v-2h4z"/>
+  <path fill="#7984a3" d="M23 2h2v2h-2zM21 5h4v2h-4zM18 10h11v1h-7v2h-3v2h-3v1H7v-1h4v-2h4v-2h3zM6 16h36v1H6z"/>
+  <path fill="#abb5c8" d="M23 2h1v2h-1zM21 5h2v1h-2zM18 10h6v1h-6zM15 12h4v1h-4zM11 14h4v1h-4zM6 15h4v1H6zM38 15h4v1h-4z"/>
+  <path fill="#2a314e" d="M25 11h2v2h3v2h3v1h-5v-2h-3zM6 17h36v1H6z"/>
+  <path fill="#333954" d="M3 13h3v2h3v3H5v-1H3zM42 13h3v4h-2v1h-4v-3h3z"/>
+  <path fill="#929bb2" d="M3 13h3v2h3v1H5v-1H3zM42 13h3v2h-2v1h-4v-1h3z"/>
+  <path fill="#ebba82" d="M4 17h3v1H4zM41 17h3v1h-3z"/>
+  <path fill="#cd8759" d="M21 8h6v1h-6zM11 18h26v1H11zM17 19h14v1H17z"/>
+  <path fill="#ffce79" d="M21 8h3v1h-3zM19 18h10v1H19z"/>
+  <!-- Sakura on the eave, fallen petals and blades of grass -->
+  <path fill="#743456" d="M30 11h4V9h3v3h3v2h-7v-1h-3zM7 57h3v2H7zM30 54h3v2h-3z"/>
+  <path fill="#d76886" d="M29 10h3v2h-3zM33 11h2V9h2v2h2v2h-2v2h-2v-2h-2zM8 56h2v1H8zM30 54h3v1h-3zM35 57h2v1h-2zM15 60h3v1h-3z"/>
+  <path fill="#ffc2bd" d="M30 10h2v1h-2zM35 9h1v2h-1zM33 11h2v1h-2zM36 12h2v1h-2zM32 14h2v1h-2zM15 60h1v1h-1zM10 56h1v1h-1z"/>
+  <path fill="#587481" d="M4 57h2v2H4zM6 59h3v2H6zM38 59h2v-3h1v5h-3zM41 58h2v-2h2v1h-2v2h-2z"/>
+  <path fill="#d38990" d="M4 61h3v1H4zM41 60h2v1h-2zM21 62h2v1h-2z"/>
+</svg>

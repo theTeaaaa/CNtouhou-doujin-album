@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="128" viewBox="0 0 48 64" shape-rendering="crispEdges">
+  <title>樱纹朱提灯</title>
+  <!-- Braided loop and brass hanger -->
+  <path fill="#8b523f" d="M21 1h6v2h2v5h-2V4h-1V3h-4v1h-1v4h-2V3h2zM16 7h16v3H16z"/>
+  <path fill="#e7a76a" d="M21 1h5v1h-5zM19 3h2v2h-1v2h-1zM27 3h1v3h-1zM17 7h13v1H17z"/>
+  <path fill="#fff2b7" d="M22 1h3v1h-3zM19 3h1v2h-1z"/>
+  <!-- Vermilion paper, the ribs turn under the caps -->
+  <path fill="#42162d" d="M14 12h20v2h3v3h2v4h2v15h-2v4h-2v3h-3v2H14v-2h-3v-3H9v-4H7V21h2v-4h2v-3h3z"/>
+  <path fill="#932034" d="M15 13h18v2h3v3h2v3h2v15h-2v3h-2v3h-3v2H15v-2h-3v-3h-2v-3H8V21h2v-3h2v-3h3z"/>
+  <path fill="#d92b35" d="M15 14h16v2h4v3h2v17h-2v4h-3v2H16v-2h-4v-3h-2V20h2v-3h3z"/>
+  <path fill="#ff5836" d="M18 16h11v2h4v3h2v14h-2v3h-4v2H18v-2h-4v-3h-2V22h2v-4h4z"/>
+  <path fill="#ff8039" d="M18 19h9v2h4v15h-4v2h-9v-2h-2V21h2z"/>
+  <path fill="#ffae50" d="M12 19h2v5h-2zM10 24h2v6h-2zM13 33h1v3h-1zM16 17h4v1h-4z"/>
+  <path fill="#982033" opacity=".76" d="M12 16h24v1H12zM10 19h28v1H10zM8 22h32v1H8zM8 25h32v1H8zM8 28h32v1H8zM8 31h32v1H8zM8 34h32v1H8zM10 37h28v1H10zM12 40h24v1H12z"/>
+  <path fill="#ffab58" d="M14 17h17v1H14zM12 20h23v1H12zM11 23h4v1h-4zM10 26h3v1h-3zM13 38h21v1H13zM16 41h16v1H16z"/>
+  <!-- A five-petal crest printed on the washi -->
+  <path fill="#ae2530" d="M20 19h8v1h2v2h2v2h1v9h-2v2h-2v2H19v-2h-2v-2h-2v-9h1v-2h2v-2h2z"/>
+  <path fill="#ffd573" d="M20 19h8v1h-8zM18 20h2v1h-2zM28 20h2v1h-2zM16 22h2v1h-2zM30 22h2v1h-2zM15 24h1v8h-1zM32 24h1v8h-1zM16 33h2v1h-2zM30 33h2v1h-2zM18 35h2v1h-2zM28 35h2v1h-2zM20 36h8v1h-8z"/>
+  <path fill="#fff0ae" d="M22 21h1v1h2v-1h1v4h-1v2h-2v-2h-1zM18 25h2v1h1v1h1v2h-4v-1h-1v-1h1zM28 25h2v2h1v1h-1v1h-4v-2h1v-1h1zM21 30h2v3h-1v1h-1v-1h-2v-2h2zM25 30h2v1h2v2h-2v1h-1v-1h-1z"/>
+  <path fill="#ffb43f" d="M23 28h2v2h-2z"/>
+  <!-- Black lacquer collars with brass edges -->
+  <path fill="#14142a" d="M13 9h22v5H13zM14 43h20v5H14z"/>
+  <path fill="#45304a" d="M14 10h20v2H14zM15 44h18v2H15z"/>
+  <path fill="#bc7138" d="M13 9h22v1H13zM13 13h22v1H13zM14 43h20v1H14zM14 47h20v1H14z"/>
+  <path fill="#ffda88" d="M16 9h10v1H16zM15 13h16v1H15zM17 43h13v1H17zM18 47h8v1h-8zM23 10h2v3h-2zM23 44h2v3h-2z"/>
+  <!-- Sliding knot, bead and silk fringe -->
+  <path fill="#942139" d="M23 48h2v7h-2zM19 49h3v1h1v2h-1v1h-3v-1h-1v-2h1zM26 49h3v1h1v2h-1v1h-3v-1h-1v-2h1zM21 55h6v7h-6z"/>
+  <path fill="#f5493d" d="M19 49h3v1h-3zM26 49h3v1h-3zM18 50h1v2h-1zM25 50h1v2h-1zM22 55h4v7h-1v-1h-2v2h-1zM20 58h1v3h-1zM27 58h1v4h-1z"/>
+  <path fill="#ffae54" d="M23 50h2v2h-2zM22 53h4v3h-4zM23 57h1v4h-1z"/>
+  <path fill="#ffeda6" d="M23 53h2v1h-2zM21 56h6v1h-6z"/>
+</svg>
