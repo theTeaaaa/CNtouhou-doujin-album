@@ -443,19 +443,8 @@ body.pricing-on .album{cursor:pointer}
 }
 @media (max-width:640px){
   .toolbar{position:static}
-  body.pricing-on #resultMeta.toolbar-meta,
-  body.pricing-on .toolbar-meta{
-    position:fixed !important;left:0 !important;right:0 !important;top:0 !important;
-    z-index:55 !important;display:flex !important;flex-wrap:wrap !important;
-    width:100% !important;box-sizing:border-box;
-    margin:0 !important;padding:10px 58px 10px 16px !important;
-    background:rgba(8,14,36,.94) !important;backdrop-filter:blur(16px);
-    border-bottom:1px solid var(--line);
-    box-shadow:0 10px 28px rgba(0,0,0,.28)
-  }
-  body.pricing-on .toolbar::after{
-    content:"";display:block;height:58px
-  }
+  .toolbar-meta .price-mode-btn,.price-dock .price-mode-btn{display:none}
+  body.pricing-on #resultMeta{display:none}
   body.pricing-on .month-nav{z-index:40}
 }
 
@@ -565,7 +554,7 @@ body.pricing-on .album{cursor:pointer}
 .month-split b{font-size:18px;letter-spacing:2px}
 .month-split span{font-size:11px}
 
-.layout-toggle{display:none}
+.mobile-controls{display:none}
 
 @media (max-width:640px){
   .hero{min-height:90svh}
@@ -587,17 +576,21 @@ body.pricing-on .album{cursor:pointer}
   .month-group{gap:18px}
   .month-split{margin:22px 0 2px}
 
-  .layout-toggle{
-    display:inline-flex;align-items:center;gap:7px;position:fixed;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));
-    z-index:60;padding:8px 12px;border-radius:999px;border:1px solid rgba(246,196,100,.42);
-    background:rgba(8,13,34,.80);color:var(--gold-soft);font-family:var(--font-sans);
-    font-size:11px;line-height:1;letter-spacing:1px;cursor:pointer;backdrop-filter:blur(10px);
-    box-shadow:0 8px 22px rgba(0,0,0,.30);transition:background .2s,color .2s,border-color .2s,transform .2s;
+  #toTop{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .mobile-controls{
+    display:flex;gap:6px;position:fixed;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:60
   }
-  .layout-toggle:hover{transform:translateY(-2px);border-color:var(--gold);color:var(--gold)}
-  .layout-toggle.on{background:linear-gradient(120deg,var(--vermilion),var(--pink));border-color:transparent;color:#fff}
-  .layout-toggle svg{width:14px;height:14px}
-  .layout-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .mobile-controls button{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;margin:0;
+    padding:8px 12px;border-radius:999px;border:1px solid rgba(246,196,100,.42);
+    background:rgba(8,13,34,.90);color:var(--gold-soft);font-family:var(--font-sans);
+    font-size:12px;line-height:1;letter-spacing:1px;cursor:pointer;backdrop-filter:blur(10px);
+    box-shadow:0 8px 22px rgba(0,0,0,.30);transition:background .2s,color .2s,border-color .2s;
+  }
+  .mobile-controls button:hover{border-color:var(--gold)}
+  .mobile-controls button[aria-pressed="true"]{background:linear-gradient(120deg,var(--vermilion),var(--pink));border-color:transparent;color:#fff}
+  .mobile-controls svg{width:15px;height:15px}
+  .mobile-controls button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
   body.mobile-three .album-grid{
     grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px;padding-top:10px
@@ -980,10 +973,16 @@ body.hero-ready .hero-anim{opacity:1!important;transition:none!important}
 <button id="toTop" title="回到顶部" aria-label="回到顶部">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>
 </button>
-<button type="button" id="layoutToggle" class="layout-toggle" aria-controls="grid" aria-pressed="false" aria-label="切换为一行三列">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="16" y="4" width="5" height="16" rx="1"/></svg>
-  <span>三列</span>
-</button>
+<div class="mobile-controls" role="group" aria-label="专辑列表操作">
+  <button type="button" id="mobilePriceMode" class="price-mode-btn" aria-controls="grid priceDock" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h1m6 0h1M8 17h1m6 0h1"/></svg>
+    <span>计价模式</span>
+  </button>
+  <button type="button" id="layoutToggle" class="layout-toggle" aria-controls="grid" aria-pressed="false" aria-label="切换为一行三列">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="16" y="4" width="5" height="16" rx="1"/></svg>
+    <span>三列</span>
+  </button>
+</div>
 
 <header class="hero">
   <div class="hero-torii" aria-hidden="true">
@@ -1904,6 +1903,9 @@ document.addEventListener('click', e => {
   }
   if(e.target.closest('.price-mode-btn')){
     pricing = !pricing;
+    const mobilePrice = document.getElementById('mobilePriceMode');
+    mobilePrice.setAttribute('aria-pressed', String(pricing));
+    mobilePrice.querySelector('span').textContent = pricing ? '退出计价' : '计价模式';
     document.body.classList.toggle('pricing-on', pricing);
     if(!pricing){
       picked.clear();
