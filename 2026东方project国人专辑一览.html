@@ -50,29 +50,9 @@ body.light .px-grid{opacity:.2}
 .star{position:absolute;background:#fff;border-radius:50%;opacity:.8;animation:twinkle var(--tw,3s) ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.95;transform:scale(1.15)}}
 body.light .star{background:#8a6b3f;opacity:.5}
-.pixel-cloud{position:absolute;opacity:.55;image-rendering:pixelated;will-change:transform;animation:cloud-drift var(--cd,14s) ease-in-out infinite alternate}
-.pixel-cloud.c1{left:4%;top:18%;--cd:13s}
-.pixel-cloud.c2{right:16%;top:30%;--cd:17s}
-.pixel-cloud.c3{left:26%;top:8%;--cd:15s}
-@keyframes cloud-drift{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
-body.light .pixel-cloud{opacity:.4}
-
-/* 流星 */
-.meteor{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:0;
-  box-shadow:0 0 8px 2px rgba(255,255,255,.85);transform:rotate(35deg)}
-.meteor::before{content:"";position:absolute;top:50%;right:0;transform:translateY(-50%);width:var(--len,96px);height:2px;
-  background:linear-gradient(270deg,rgba(255,255,255,.95),rgba(150,200,255,.35),transparent)}
-.meteor.run{animation:shoot var(--dur,2.6s) linear var(--delay,0s) infinite}
-@keyframes shoot{
-  0%{opacity:0;transform:translate(0,0) rotate(35deg)}
-  6%{opacity:1}
-  22%{opacity:1}
-  40%{opacity:0;transform:translate(560px,392px) rotate(35deg)}
-  100%{opacity:0;transform:translate(560px,392px) rotate(35deg)}
-}
+#albumSky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+body.effects-off #albumSky{display:none}
 body.effects-off .star{animation:none!important;opacity:.25}
-body.effects-off .meteor{display:none}
-body.effects-off .pixel-cloud{display:none}
 
 /* ============ 顶栏按钮 ============ */
 .float-ctrl{position:fixed;right:22px;top:20px;z-index:60;display:flex;flex-direction:column;gap:10px}
@@ -225,7 +205,7 @@ body.light .footer-text{color:#6d5b40}
   #toTop{right:12px;bottom:16px}
 }
 @media (prefers-reduced-motion:reduce){
-  *,.album,.bar,.reveal-base,.hero-anim,.star,.meteor{transition:none!important;animation:none!important;opacity:1!important;transform:none!important}
+  *,.album,.bar,.reveal-base,.hero-anim,.star{transition:none!important;animation:none!important;opacity:1!important;transform:none!important}
 }
 /* ===== 弹窗 ===== */
 .modal-overlay{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(4,8,24,.72);backdrop-filter:blur(6px)}
@@ -382,8 +362,6 @@ body.light .hero-sub{color:var(--ink-soft);text-shadow:none}
 
 
 .hero-moon{display:none !important}
-.pixel-cloud{opacity:.78;image-rendering:pixelated}
-.pixel-cloud svg{display:block}
 .month-nav-item{min-width:58px}
 .price-mode-btn{
   margin-left:8px;border:1px solid var(--line);background:var(--card);color:var(--gold);
@@ -570,7 +548,6 @@ body.pricing-on .album{cursor:pointer}
   .hero-scroll{bottom:16px;font-size:10px;letter-spacing:2px}
   .hero-torii{top:4px}
   .hero-torii svg{width:min(170px,34vw)}
-  .pixel-cloud{display:none!important}
   .month-nav{display:none!important}
   .album-grid{padding:14px 14px 0}
   .month-group{gap:18px}
@@ -718,7 +695,6 @@ body.pricing-on .album{cursor:pointer}
 .hero-cta.ghost:hover{
   background:rgba(246,196,100,.06);border-color:var(--gold);color:var(--gold-soft);
 }
-.pixel-cloud{opacity:.50}
 .hero-scroll{color:rgba(143,155,196,.8);letter-spacing:3px}
 
 @media (max-width:640px){
@@ -950,6 +926,7 @@ body.hero-ready .hero-anim{opacity:1!important;transition:none!important}
 <link rel="stylesheet" href="opening/scene.css">
 <script defer src="opening/player.js"></script>
 <script defer src="opening/shrine.js"></script>
+<script defer src="opening/sky.js"></script>
 </head>
 <body class="effects-on">
 <div class="opening hakurei" id="opening" aria-hidden="true">
@@ -1818,28 +1795,7 @@ function buildSky(){
     const delay = (Math.random()*4).toFixed(1);
     starHtml.push(`<span class="star" style="left:${x}%;top:${y}%;width:${size}px;height:${size}px;--tw:${tw}s;animation-delay:${delay}s"></span>`);
   }
-  // 像素云
-  const pxCloud = (cls, tile, rows, fill) => {
-    const rects = rows.map(([x,y,n]) => `<rect x="${x*tile}" y="${y*tile}" width="${n*tile}" height="${tile}"/>`).join('');
-    const w = Math.max(...rows.map(([x,_,n]) => x+n)) * tile;
-    const h = (Math.max(...rows.map(r => r[1])) + 2) * tile;
-    return `<div class="pixel-cloud ${cls}"><svg width="${w}" height="${h}" shape-rendering="crispEdges"><g fill="${fill}">${rects}</g></svg></div>`;
-  };
-  const cloud1 = pxCloud('c1', 8, [[4,0,7],[2,1,12],[1,2,15],[0,3,17],[1,4,15],[3,5,11]], 'rgba(214,226,255,.42)');
-  const cloud2 = pxCloud('c2', 8, [[6,0,8],[3,1,14],[1,2,18],[0,3,21],[2,4,17],[5,5,11]], 'rgba(186,204,240,.34)');
-  const cloud3 = pxCloud('c3', 7, [[3,0,6],[1,1,10],[0,2,13],[1,3,11],[3,4,7]], 'rgba(224,234,255,.38)');
-  // 流星
-  const meteors = [];
-  for(let i=0;i<3;i++){
-    const x = (55+Math.random()*40).toFixed(2);
-    const y = (Math.random()*45+4).toFixed(2);
-    const len = (70+Math.random()*90).toFixed(0);
-    const dur = (4.5+Math.random()*3).toFixed(2);
-    const delay = (Math.random()*8).toFixed(2);
-    meteors.push(`<span class="meteor" style="left:${x}%;top:${y}%;--len:${len}px;--dur:${dur}s;--delay:${delay}s"></span>`);
-  }
-  starfield.insertAdjacentHTML('beforeend', starHtml.join('') + cloud1 + cloud2 + cloud3 + meteors.join(''));
-  document.querySelectorAll('.meteor').forEach(m => m.classList.add('run'));
+  starfield.insertAdjacentHTML('beforeend',starHtml.join('') + '<canvas id="albumSky" aria-hidden="true"></canvas>');
 }
 
 function budgetSum(list){
